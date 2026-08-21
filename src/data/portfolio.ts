@@ -5,8 +5,8 @@
  */
 
 export const profile = {
-  name: "[YOUR NAME]",
-  initials: "YN",
+  name: "Srikaran",
+  initials: "SK",
   headline: "Data Scientist · Python Developer · Cyber Security Enthusiast",
   roles: [
     "DATA SCIENTIST",
@@ -16,23 +16,22 @@ export const profile = {
     "PROBLEM SOLVER",
   ],
   availability: "AVAILABLE FOR OPPORTUNITIES",
-  intro:
-    "I build data-driven systems and secure, well-engineered software — combining machine learning, Python engineering and security fundamentals to turn messy problems into reliable products.",
-  bio: "[YOUR BIO] — A short paragraph about who you are, what you build and what you care about. Mention the kind of problems you like solving and the tools you reach for first.",
+  intro: "I build practical AI-driven solutions and secure software using Python, machine learning, and cybersecurity fundamentals. I focus on turning real-world problems into scalable, reliable systems by combining data-driven thinking, strong engineering practices, and a security-first mindset to ensure both performance and trustworthiness.",
+  bio: "A Computer Science Engineering graduate focused on building real-world solutions with Python, AI/ML, Data Analytics, and Cybersecurity. I enjoy solving practical problems through projects such as phishing detection, computer vision, recommendation systems, automation tools, and web applications. I learn by building and aim to turn ideas into reliable, user-focused products.",
   focus: "AI + SECURITY",
   mode: "BUILD",
-  location: "[YOUR LOCATION]",
+  location: "Chennai,Tamilnadu",
   currentlyLearning: [
-    "Deep Learning architectures",
-    "Offensive security fundamentals",
-    "MLOps & deployment pipelines",
+    "Deep Learning & model optimization",
+    "Cybersecurity & threat detection",
+    "MLOps & AI deployment",
   ],
-  interests: ["Applied ML", "Threat modelling", "Automation", "Open source"],
+  interests: ["Applied AI/ML", "Cybersecurity", "Automation", "Data Analytics"],
   goals:
-    "Work on systems where intelligent models and strong security engineering meet — research-grade thinking with production-grade delivery.",
-  email: "[YOUR EMAIL]",
-  github: "[YOUR GITHUB]",
-  linkedin: "[YOUR LINKEDIN]",
+    "Build intelligent and secure systems that solve real-world problems — combining strong engineering fundamentals, practical AI, and continuous learning.",
+  email: "srikarancse@gmail.com",
+  github: "https://github.com/DEMONALIZER",
+  linkedin: "https://www.linkedin.com/in/srikaran-k-54954332b/",
   resumeUrl: "[YOUR RESUME URL]",
 } as const;
 
@@ -214,6 +213,7 @@ export const projects: Project[] = [
 
 export type Certificate = {
   id: string;
+  category: SkillCategory["key"];
   title: string;
   issuer: string;
   date: string;
@@ -225,29 +225,42 @@ export type Certificate = {
 export const certificates: Certificate[] = [
   {
     id: "cert-1",
+    category: "programming",
     title: "[CERTIFICATE TITLE]",
     issuer: "[ISSUING ORGANIZATION]",
     date: "[YYYY]",
     description: "[Short description of what this certification covered.]",
-    previewUrl: "/images/cert-placeholder.jpg",
+    previewUrl: "/certificates/programming/certificate.pdf",
     driveUrl: "#placeholder-drive-url",
   },
   {
     id: "cert-2",
+    category: "data",
     title: "[CERTIFICATE TITLE]",
     issuer: "[ISSUING ORGANIZATION]",
     date: "[YYYY]",
     description: "[Short description of what this certification covered.]",
-    previewUrl: "/images/cert-placeholder.jpg",
+    previewUrl: "/certificates/datascience-ai/certificate.pdf",
     driveUrl: "#placeholder-drive-url",
   },
   {
     id: "cert-3",
+    category: "security",
     title: "[CERTIFICATE TITLE]",
     issuer: "[ISSUING ORGANIZATION]",
     date: "[YYYY]",
     description: "[Short description of what this certification covered.]",
-    previewUrl: "/images/cert-placeholder.jpg",
+    previewUrl: "/certificates/cybersecurity/certificate.pdf",
+    driveUrl: "#placeholder-drive-url",
+  },
+  {
+    id: "cert-4",
+    category: "dev",
+    title: "[CERTIFICATE TITLE]",
+    issuer: "[ISSUING ORGANIZATION]",
+    date: "[YYYY]",
+    description: "[Short description of what this certification covered.]",
+    previewUrl: "/certificates/development/certificate.pdf",
     driveUrl: "#placeholder-drive-url",
   },
 ];

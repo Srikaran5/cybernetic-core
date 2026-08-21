@@ -1,13 +1,68 @@
 import { useState } from "react";
-import { Award, ExternalLink, ScanEye } from "lucide-react";
+import { Award, Brain, Code2, ExternalLink, GitBranch, ScanEye, ShieldCheck } from "lucide-react";
 import { GlassCard } from "@/components/kit/GlassCard";
 import { Modal } from "@/components/kit/Modal";
 import { Reveal } from "@/components/kit/Reveal";
 import { SectionHeading } from "@/components/kit/SectionHeading";
-import { certificates, type Certificate } from "@/data/portfolio";
+import { certificates, skillCategories, type Certificate } from "@/data/portfolio";
+import { cn } from "@/lib/utils";
+
+const icons = { code: Code2, brain: Brain, shield: ShieldCheck, git: GitBranch };
+
+function isPdf(url: string) {
+  return url.split("?")[0]?.toLowerCase().endsWith(".pdf") ?? false;
+}
+
+function CertificatePreview({ certificate, large = false }: { certificate: Certificate; large?: boolean }) {
+  const frameClass = cn(
+    "relative overflow-hidden rounded-lg border border-border bg-background/60",
+    large ? "w-full" : "aspect-4/3 w-full",
+  );
+
+  if (isPdf(certificate.previewUrl)) {
+    return (
+      <div className={frameClass}>
+        <iframe
+          src={`${certificate.previewUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
+          title={`${certificate.title} certificate preview`}
+          className={cn("pointer-events-none w-full border-0", large ? "min-h-[70vh]" : "aspect-4/3")}
+        />
+        {!large ? (
+          <span className="absolute inset-0 grid place-items-center bg-background/70 opacity-0 transition-opacity duration-400 group-hover:opacity-100">
+            <span className="glass inline-flex items-center gap-2 rounded px-3 py-1.5 font-mono text-[10px] tracking-[0.16em] text-primary">
+              <ScanEye className="h-3.5 w-3.5" aria-hidden /> PREVIEW PDF
+            </span>
+          </span>
+        ) : null}
+      </div>
+    );
+  }
+
+  return (
+    <div className={frameClass}>
+      <img
+        src={certificate.previewUrl}
+        alt={`${certificate.title} certificate preview`}
+        loading={large ? undefined : "lazy"}
+        decoding="async"
+        className={cn("w-full object-contain", large ? "max-h-[70vh]" : "aspect-4/3 p-2")}
+      />
+      {!large ? (
+        <span className="absolute inset-0 grid place-items-center bg-background/70 opacity-0 transition-opacity duration-400 group-hover:opacity-100">
+          <span className="glass inline-flex items-center gap-2 rounded px-3 py-1.5 font-mono text-[10px] tracking-[0.16em] text-primary">
+            <ScanEye className="h-3.5 w-3.5" aria-hidden /> PREVIEW
+          </span>
+        </span>
+      ) : null}
+    </div>
+  );
+}
 
 export function Certifications() {
   const [selected, setSelected] = useState<Certificate | null>(null);
+  const [activeKey, setActiveKey] = useState(skillCategories[0]!.key);
+  const activeCategory = skillCategories.find((category) => category.key === activeKey) ?? skillCategories[0]!;
+  const visibleCertificates = certificates.filter((certificate) => certificate.category === activeCategory.key);
 
   return (
     <section id="certifications" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
@@ -15,11 +70,35 @@ export function Certifications() {
         index="04"
         label="CERTIFICATION VAULT"
         title="Verified credentials"
-        description="Each entry supports an inline preview plus a configurable public Google Drive link."
+        description="Each certificate showcases a verified academic, technical, or professional achievement earned through continuous learning and hands-on experience."
       />
 
-      <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {certificates.map((cert, i) => (
+      <div className="mt-10 flex flex-wrap gap-2" role="tablist" aria-label="Certificate categories">
+        {skillCategories.map((category) => {
+          const Icon = icons[category.icon];
+          const isActive = category.key === activeKey;
+          return (
+            <button
+              key={category.key}
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => setActiveKey(category.key)}
+              className={cn(
+                "inline-flex items-center gap-2 rounded-md border px-4 py-2 font-mono text-[11px] tracking-[0.16em] uppercase transition-all duration-300",
+                isActive
+                  ? "border-primary/50 bg-primary/10 text-primary"
+                  : "border-border text-muted-foreground hover:border-primary/30 hover:text-foreground",
+              )}
+            >
+              <Icon className="h-3.5 w-3.5" aria-hidden />
+              {category.title}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {visibleCertificates.map((cert, i) => (
           <Reveal key={cert.id} delay={i * 90}>
             <GlassCard tilt className="group flex h-full flex-col p-4">
               <button
@@ -27,18 +106,7 @@ export function Certifications() {
                 aria-label={`Preview certificate: ${cert.title}`}
                 className="relative block overflow-hidden rounded-lg border border-border"
               >
-                <img
-                  src={cert.previewUrl}
-                  alt={`${cert.title} certificate preview`}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-4/3 w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <span className="absolute inset-0 grid place-items-center bg-background/70 opacity-0 transition-opacity duration-400 group-hover:opacity-100">
-                  <span className="glass inline-flex items-center gap-2 rounded px-3 py-1.5 font-mono text-[10px] tracking-[0.16em] text-primary">
-                    <ScanEye className="h-3.5 w-3.5" aria-hidden /> PREVIEW
-                  </span>
-                </span>
+                <CertificatePreview certificate={cert} />
               </button>
 
               <div className="mt-4 flex items-center gap-2">
@@ -70,6 +138,14 @@ export function Certifications() {
         ))}
       </div>
 
+      {visibleCertificates.length === 0 ? (
+        <GlassCard className="mt-6 p-8 text-center">
+          <p className="font-mono text-xs tracking-[0.12em] text-muted-foreground">
+            NO CERTIFICATES ADDED TO THIS CATEGORY YET
+          </p>
+        </GlassCard>
+      ) : null}
+
       <Modal
         open={Boolean(selected)}
         onClose={() => setSelected(null)}
@@ -78,11 +154,7 @@ export function Certifications() {
       >
         {selected ? (
           <div className="space-y-4">
-            <img
-              src={selected.previewUrl}
-              alt={`${selected.title} certificate, full preview`}
-              className="w-full rounded-lg border border-border"
-            />
+            <CertificatePreview certificate={selected} large />
             <p className="text-sm text-muted-foreground">{selected.description}</p>
             <a
               href={selected.driveUrl}

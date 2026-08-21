@@ -12,9 +12,9 @@ import { cn } from "@/lib/utils";
 type Errors = Partial<Record<"name" | "email" | "subject" | "message", string>>;
 
 const fields = [
-  { id: "name", label: "NAME", type: "text", placeholder: "Ada Lovelace", autoComplete: "name" },
+  { id: "name", label: "NAME", type: "text", placeholder: "Enter Your Name", autoComplete: "name" },
   { id: "email", label: "EMAIL", type: "email", placeholder: "you@domain.com", autoComplete: "email" },
-  { id: "subject", label: "SUBJECT", type: "text", placeholder: "Opportunity / collaboration", autoComplete: "off" },
+  { id: "subject", label: "SUBJECT", type: "text", placeholder: "Let's build something together", autoComplete: "off" },
 ] as const;
 
 export function Contact() {
@@ -77,7 +77,7 @@ export function Contact() {
         index="10"
         label="SECURE CHANNEL"
         title="Get in touch"
-        description="Messages are validated in the browser and delivered through a server-side email handler — no credentials in the frontend."
+        description="Have a project, opportunity, or collaboration in mind? Send me a message and I’ll get back to you as soon as possible."
       />
 
       <div className="mt-12 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
@@ -119,7 +119,7 @@ export function Contact() {
                   id="message"
                   name="message"
                   rows={6}
-                  placeholder="Describe the role, project or question…"
+                  placeholder="I'd love to hear about your idea or opportunity..."
                   value={values.message}
                   onChange={(e) => setValues((v) => ({ ...v, message: e.target.value }))}
                   aria-invalid={Boolean(errors.message)}
