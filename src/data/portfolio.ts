@@ -226,11 +226,11 @@ export const certificates: Certificate[] = [
   {
     id: "cert-1",
     category: "programming",
-    title: "[CERTIFICATE TITLE]",
-    issuer: "[ISSUING ORGANIZATION]",
-    date: "[YYYY]",
-    description: "[Short description of what this certification covered.]",
-    previewUrl: "/certificates/programming/certificate.pdf",
+    title: "Python Development Certificate",
+    issuer: "Sololearn",
+    date: "2023",
+    description: "This certificate demonstrates proficiency in Python programming, covering fundamental concepts, data structures, and practical applications.",
+    previewUrl: "/certificates/programming/1693916208613.jpg",
     driveUrl: "#placeholder-drive-url",
   },
   {
