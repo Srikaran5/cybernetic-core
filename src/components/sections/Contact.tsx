@@ -142,7 +142,7 @@ export function Contact() {
                 autoComplete="off"
                 value={values.company}
                 onChange={(e) => setValues((v) => ({ ...v, company: e.target.value }))}
-                className="pointer-events-none absolute left-[-9999px] h-0 w-0 opacity-0"
+                className="pointer-events-none sr-only"
               />
 
               <div className="flex flex-wrap items-center gap-4">

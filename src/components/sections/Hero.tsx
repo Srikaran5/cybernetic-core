@@ -25,9 +25,9 @@ function CyberCore() {
               key={i}
               className="absolute h-2 w-2 rounded-full bg-primary shadow-[0_0_12px_var(--cyan)] animate-pulse-node"
               style={{
-                left: `${50 + 47 * Math.cos(angle)}%`,
-                top: `${50 + 47 * Math.sin(angle)}%`,
-                animationDelay: `${i * 0.3}s`,
+                left: `${(50 + 47 * Math.cos(angle)).toFixed(2)}%`,
+                top: `${(50 + 47 * Math.sin(angle)).toFixed(2)}%`,
+                animationDelay: `${(i * 0.3).toFixed(1)}s`,
               }}
             />
           );
@@ -49,7 +49,7 @@ function CyberCore() {
         <div
           key={label}
           className={`absolute ${cls} glass animate-float rounded-md px-2.5 py-1.5`}
-          style={{ animationDelay: `${i * 1.2}s` }}
+          style={{ animationDelay: `${(i * 1.2).toFixed(1)}s` }}
         >
           <span className="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.18em] text-muted-foreground">
             <Icon className="h-3 w-3 text-primary" aria-hidden />
