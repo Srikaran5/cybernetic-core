@@ -43,7 +43,7 @@ export function Reveal({ children, delay = 0, className, as: Tag = "div" }: Reve
     <Tag
       ref={ref}
       style={{ ["--reveal-delay" as string]: `${delay}ms` }}
-      className={cn("reveal", inView && "is-visible", className)}
+      className={cn("reveal min-w-0", inView && "is-visible", className)}
     >
       {children}
     </Tag>

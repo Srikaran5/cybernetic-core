@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useInView } from "./Reveal";
 
-export function Counter({ to, suffix = "", duration = 1200 }: { to: number; suffix?: string; duration?: number }) {
+export function Counter({ to, suffix = "", duration = 1200 }: { to: number; suffix?: string | undefined; duration?: number | undefined }) {
   const { ref, inView } = useInView<HTMLSpanElement>(0.4);
   const [value, setValue] = useState(0);
 

@@ -89,8 +89,8 @@ function SkillNode({ skill, accent }: { skill: Skill; accent: keyof typeof accen
 }
 
 export function Skills() {
-  const [activeKey, setActiveKey] = useState(skillCategories[0].key);
-  const active = skillCategories.find((c) => c.key === activeKey) ?? skillCategories[0];
+  const [activeKey, setActiveKey] = useState(skillCategories[0]!.key);
+  const active = skillCategories.find((c) => c.key === activeKey) ?? skillCategories[0]!;
 
   return (
     <section id="skills" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
