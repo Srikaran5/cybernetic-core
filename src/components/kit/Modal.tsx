@@ -6,9 +6,9 @@ type Props = {
   open: boolean;
   onClose: () => void;
   title: string;
-  subtitle?: string;
+  subtitle?: string | undefined;
   children: ReactNode;
-  className?: string;
+  className?: string | undefined;
 };
 
 export function Modal({ open, onClose, title, subtitle, children, className }: Props) {
