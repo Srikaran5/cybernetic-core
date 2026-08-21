@@ -44,7 +44,7 @@ export function GlassCard({
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       className={cn(
-        "relative overflow-hidden rounded-xl",
+        "relative min-w-0 overflow-hidden rounded-xl",
         strong ? "glass-strong" : "glass",
         tilt && "tilt-card",
         glow && "transition-shadow duration-500 hover:glow-ring",
