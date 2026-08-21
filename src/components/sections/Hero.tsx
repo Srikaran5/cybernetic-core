@@ -139,7 +139,7 @@ export function Hero() {
         </div>
 
         <Reveal delay={200} className="relative">
-          <div className="glass rounded-2xl p-6 shadow-[var(--glow-soft)] sm:p-10">
+          <div className="glass overflow-hidden rounded-2xl p-6 shadow-[var(--glow-soft)] sm:p-10">
             <div className="mb-4 flex items-center justify-between">
               <span className="hud-label text-primary">CORE // ACTIVE</span>
               <span className="hud-label">v1.0</span>
