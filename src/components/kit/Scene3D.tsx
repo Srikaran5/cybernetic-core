@@ -79,7 +79,7 @@ export function Scene3D({
       s.vy = 0;
       s.idle = 0;
       el.setPointerCapture?.(e.pointerId);
-      el.dataset.grabbing = "true";
+      el.dataset['grabbing'] = "true";
     };
     const move = (e: PointerEvent) => {
       const s = state.current;
@@ -97,7 +97,7 @@ export function Scene3D({
       const s = state.current;
       s.dragging = false;
       el.releasePointerCapture?.(e.pointerId);
-      delete el.dataset.grabbing;
+      delete el.dataset['grabbing'];
     };
 
     el.addEventListener("pointerdown", down);
