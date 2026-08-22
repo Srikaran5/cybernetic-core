@@ -1,8 +1,20 @@
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { AlertTriangle, CheckCircle2, Github, Linkedin, Loader2, Mail, MapPin, Send, FileText } from "lucide-react";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  Github,
+  Linkedin,
+  Loader2,
+  Mail,
+  MapPin,
+  Send,
+  FileText,
+} from "lucide-react";
 import { GlassCard } from "@/components/kit/GlassCard";
+import { SecureChannelObject } from "@/components/kit/Objects3D";
 import { Reveal } from "@/components/kit/Reveal";
+import { Scene3D } from "@/components/kit/Scene3D";
 import { SectionHeading } from "@/components/kit/SectionHeading";
 import { contactSchema } from "@/lib/contact.functions";
 import { sendContactMessage } from "@/lib/contact.functions";
@@ -13,13 +25,31 @@ type Errors = Partial<Record<"name" | "email" | "subject" | "message", string>>;
 
 const fields = [
   { id: "name", label: "NAME", type: "text", placeholder: "Enter Your Name", autoComplete: "name" },
-  { id: "email", label: "EMAIL", type: "email", placeholder: "you@domain.com", autoComplete: "email" },
-  { id: "subject", label: "SUBJECT", type: "text", placeholder: "Let's build something together", autoComplete: "off" },
+  {
+    id: "email",
+    label: "EMAIL",
+    type: "email",
+    placeholder: "you@domain.com",
+    autoComplete: "email",
+  },
+  {
+    id: "subject",
+    label: "SUBJECT",
+    type: "text",
+    placeholder: "Let's build something together",
+    autoComplete: "off",
+  },
 ] as const;
 
 export function Contact() {
   const send = useServerFn(sendContactMessage);
-  const [values, setValues] = useState({ name: "", email: "", subject: "", message: "", company: "" });
+  const [values, setValues] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+    company: "",
+  });
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [feedback, setFeedback] = useState("");
@@ -103,7 +133,10 @@ export function Contact() {
                       className={inputClass(errors[f.id])}
                     />
                     {errors[f.id] ? (
-                      <p id={`${f.id}-error`} className="mt-1.5 font-mono text-[10px] text-destructive">
+                      <p
+                        id={`${f.id}-error`}
+                        className="mt-1.5 font-mono text-[10px] text-destructive"
+                      >
                         {errors[f.id]}
                       </p>
                     ) : null}
@@ -175,38 +208,46 @@ export function Contact() {
           </GlassCard>
         </Reveal>
 
-        <Reveal delay={100}>
-          <GlassCard tilt className="h-full p-6">
-            <p className="hud-label text-primary">DIRECT CHANNELS</p>
-            <ul className="mt-5 space-y-4">
-              {details.map(({ icon: Icon, label, value, href }) => (
-                <li key={label} className="flex items-start gap-3 border-b border-border/70 pb-3">
-                  <Icon className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
-                  <div className="min-w-0">
-                    <p className="hud-label">{label}</p>
-                    {href ? (
-                      <a
-                        href={href}
-                        target={href.startsWith("mailto:") ? undefined : "_blank"}
-                        rel="noreferrer"
-                        className="block truncate font-mono text-xs text-foreground transition-colors hover:text-primary"
-                      >
-                        {value}
-                      </a>
-                    ) : (
-                      <p className="truncate font-mono text-xs text-foreground">{value}</p>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6 rounded-lg border border-accent/30 bg-accent/5 p-3">
-              <p className="font-mono text-[10px] leading-relaxed tracking-[0.1em] text-accent">
-                CHANNEL STATUS: ONLINE · RESPONSE WINDOW: 24–48H
-              </p>
-            </div>
-          </GlassCard>
-        </Reveal>
+        <div className="grid gap-6">
+          <Reveal delay={80}>
+            <Scene3D spin={3} caption="Secure channel — drag to rotate">
+              <SecureChannelObject />
+            </Scene3D>
+          </Reveal>
+
+          <Reveal delay={140}>
+            <GlassCard tilt className="h-full p-6">
+              <p className="hud-label text-primary">DIRECT CHANNELS</p>
+              <ul className="mt-5 space-y-4">
+                {details.map(({ icon: Icon, label, value, href }) => (
+                  <li key={label} className="flex items-start gap-3 border-b border-border/70 pb-3">
+                    <Icon className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+                    <div className="min-w-0">
+                      <p className="hud-label">{label}</p>
+                      {href ? (
+                        <a
+                          href={href}
+                          target={href.startsWith("mailto:") ? undefined : "_blank"}
+                          rel="noreferrer"
+                          className="block truncate font-mono text-xs text-foreground transition-colors hover:text-primary"
+                        >
+                          {value}
+                        </a>
+                      ) : (
+                        <p className="truncate font-mono text-xs text-foreground">{value}</p>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6 rounded-lg border border-accent/30 bg-accent/5 p-3">
+                <p className="font-mono text-[10px] leading-relaxed tracking-[0.1em] text-accent">
+                  CHANNEL STATUS: ONLINE · RESPONSE WINDOW: 24–48H
+                </p>
+              </div>
+            </GlassCard>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

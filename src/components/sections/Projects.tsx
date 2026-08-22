@@ -3,7 +3,9 @@ import { ExternalLink, Github, Maximize2 } from "lucide-react";
 import { BrowserPreview } from "@/components/kit/BrowserPreview";
 import { GlassCard } from "@/components/kit/GlassCard";
 import { Modal } from "@/components/kit/Modal";
+import { ProjectServerObject } from "@/components/kit/Objects3D";
 import { Reveal } from "@/components/kit/Reveal";
+import { Scene3D } from "@/components/kit/Scene3D";
 import { SectionHeading } from "@/components/kit/SectionHeading";
 import { projects, type Project } from "@/data/portfolio";
 
@@ -49,7 +51,11 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
         className="block"
         aria-label={`Open ${project.title} live demo`}
       >
-        <BrowserPreview url={project.liveUrl} image={project.image} alt={`${project.title} preview`}>
+        <BrowserPreview
+          url={project.liveUrl}
+          image={project.image}
+          alt={`${project.title} preview`}
+        >
           <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/10 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-95" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-2 flex-wrap gap-2 p-3 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
             {project.metrics.map((m) => (
@@ -97,12 +103,20 @@ export function Projects() {
         description="Placeholder missions with a clean data structure — swap them for your real work in src/data/portfolio.ts."
       />
 
-      <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {projects.map((p, i) => (
-          <Reveal key={p.id} delay={i * 90}>
-            <ProjectCard project={p} onOpen={() => setSelected(p)} />
-          </Reveal>
-        ))}
+      <div className="mt-12 grid gap-10 lg:grid-cols-[0.7fr_1.9fr] lg:items-start">
+        <Reveal className="lg:sticky lg:top-28">
+          <Scene3D spin={2.5} caption="Deployment core — drag to rotate">
+            <ProjectServerObject />
+          </Scene3D>
+        </Reveal>
+
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {projects.map((p, i) => (
+            <Reveal key={p.id} delay={i * 90}>
+              <ProjectCard project={p} onOpen={() => setSelected(p)} />
+            </Reveal>
+          ))}
+        </div>
       </div>
 
       <Modal
@@ -113,7 +127,11 @@ export function Projects() {
       >
         {selected ? (
           <div className="space-y-5">
-            <BrowserPreview url={selected.liveUrl} image={selected.image} alt={`${selected.title} preview`} />
+            <BrowserPreview
+              url={selected.liveUrl}
+              image={selected.image}
+              alt={`${selected.title} preview`}
+            />
             <p className="text-sm leading-relaxed text-muted-foreground">{selected.description}</p>
 
             <div className="grid gap-4 sm:grid-cols-2">
@@ -132,7 +150,10 @@ export function Projects() {
               <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
                 {selected.features.map((f) => (
                   <li key={f} className="flex gap-2 text-sm text-muted-foreground">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+                    <span
+                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary"
+                      aria-hidden
+                    />
                     {f}
                   </li>
                 ))}
