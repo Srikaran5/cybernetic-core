@@ -1,5 +1,7 @@
 import { GlassCard } from "@/components/kit/GlassCard";
+import { KnowledgeObject } from "@/components/kit/Objects3D";
 import { Reveal } from "@/components/kit/Reveal";
+import { Scene3D } from "@/components/kit/Scene3D";
 import { SectionHeading } from "@/components/kit/SectionHeading";
 import { education, journey, type TimelineEntry } from "@/data/portfolio";
 
@@ -14,7 +16,9 @@ function TimelineItem({ entry, index }: { entry: TimelineEntry; index: number })
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
           <div className="min-w-0">
             <h3 className="truncate text-base font-semibold">{entry.title}</h3>
-            <p className="truncate font-mono text-[11px] tracking-[0.14em] text-primary">{entry.org}</p>
+            <p className="truncate font-mono text-[11px] tracking-[0.14em] text-primary">
+              {entry.org}
+            </p>
           </div>
           <div className="shrink-0 text-right">
             <p className="hud-label">{entry.period}</p>
@@ -54,7 +58,12 @@ function Track({ entries }: { entries: TimelineEntry[] }) {
 export function Education() {
   return (
     <section id="education" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
-      <div className="grid gap-12 lg:grid-cols-2">
+      <div className="grid gap-12 lg:grid-cols-[0.55fr_1fr_1fr] lg:items-start">
+        <Reveal dir="right" className="lg:sticky lg:top-28">
+          <Scene3D spin={3} caption="Knowledge network — drag to rotate">
+            <KnowledgeObject />
+          </Scene3D>
+        </Reveal>
         <div>
           <SectionHeading
             index="05"

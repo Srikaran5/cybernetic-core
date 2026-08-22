@@ -35,15 +35,29 @@ type RevealProps = {
   delay?: number;
   className?: string;
   as?: ElementType;
+  /** Entry direction: 'up' (default, bottom→center), 'left' or 'right'. */
+  dir?: "up" | "left" | "right";
 };
 
-export function Reveal({ children, delay = 0, className, as: Tag = "div" }: RevealProps) {
+export function Reveal({
+  children,
+  delay = 0,
+  className,
+  as: Tag = "div",
+  dir = "up",
+}: RevealProps) {
   const { ref, inView } = useInView<HTMLDivElement>();
   return (
     <Tag
       ref={ref}
       style={{ ["--reveal-delay" as string]: `${delay}ms` }}
-      className={cn("reveal min-w-0", inView && "is-visible", className)}
+      className={cn(
+        "reveal min-w-0",
+        dir === "left" && "reveal-left",
+        dir === "right" && "reveal-right",
+        inView && "is-visible",
+        className,
+      )}
     >
       {children}
     </Tag>
