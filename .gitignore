@@ -16,9 +16,6 @@ dist-ssr
 .nitro
 *.local
 
-# Local certificate uploads
-public/certificates/
-
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
