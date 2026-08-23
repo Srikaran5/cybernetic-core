@@ -20,7 +20,6 @@ export function GlassCard({
   const ref = useRef<HTMLDivElement>(null);
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!tilt) return;
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -28,9 +27,11 @@ export function GlassCard({
     const rect = el.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
-    el.style.transform = `perspective(900px) rotateX(${(-py * 6).toFixed(2)}deg) rotateY(${(px * 8).toFixed(2)}deg) translateZ(0)`;
-    el.style.setProperty("--mx", `${((e.clientX - rect.left) / rect.width) * 100}%`);
-    el.style.setProperty("--my", `${((e.clientY - rect.top) / rect.height) * 100}%`);
+    el.style.setProperty("--mx", `${(((e.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`);
+    el.style.setProperty("--my", `${(((e.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`);
+    if (!tilt) return;
+    // deliberately shallow rotations — depth without distortion
+    el.style.transform = `perspective(1000px) rotateX(${(-py * 3).toFixed(2)}deg) rotateY(${(px * 3).toFixed(2)}deg) translateZ(0)`;
   };
 
   const handleLeave = () => {
@@ -44,7 +45,7 @@ export function GlassCard({
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       className={cn(
-        "relative min-w-0 overflow-hidden rounded-xl",
+        "glass-depth relative min-w-0 overflow-hidden rounded-xl",
         strong ? "glass-strong" : "glass",
         tilt && "tilt-card",
         glow && "transition-shadow duration-500 hover:glow-ring",
@@ -56,6 +57,7 @@ export function GlassCard({
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent"
       />
+      <span aria-hidden className="glass-sheen pointer-events-none absolute inset-0" />
       {children}
     </div>
   );
