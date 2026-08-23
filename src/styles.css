@@ -519,7 +519,7 @@
 }
 
 .glass-sheen {
-  opacity: 0;
+  opacity: var(--sheen, 0);
   transition: opacity 0.5s ease;
   background: radial-gradient(
     280px circle at var(--mx, 50%) var(--my, 50%),
@@ -530,4 +530,11 @@
 
 .glass-depth:hover .glass-sheen {
   opacity: 1;
+}
+
+/* touch devices: smooth return to rest after the finger lifts */
+@media (hover: none) {
+  .glass-depth {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
