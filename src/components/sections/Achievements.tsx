@@ -31,7 +31,7 @@ export function Achievements() {
           {achievements.map((a, i) => {
             const Icon = icons[a.icon];
             return (
-              <Reveal key={a.label} delay={i * 70}>
+              <Reveal from="up" distance={34} key={a.label} delay={i * 70}>
                 <GlassCard tilt className="group relative h-full overflow-hidden p-6">
                   <span
                     aria-hidden
@@ -54,7 +54,7 @@ export function Achievements() {
           })}
         </div>
 
-        <Reveal className="lg:sticky lg:top-28">
+        <Reveal from="up" distance={34} className="lg:sticky lg:top-28">
           <Scene3D spin={2.5} caption="Achievement core — drag to rotate">
             <AchievementObject />
           </Scene3D>

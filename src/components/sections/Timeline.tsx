@@ -7,7 +7,7 @@ import { education, journey, type TimelineEntry } from "@/data/portfolio";
 
 function TimelineItem({ entry, index }: { entry: TimelineEntry; index: number }) {
   return (
-    <Reveal delay={index * 90} className="relative pl-10">
+    <Reveal from="right" blur delay={index * 90} className="relative pl-10">
       <span
         aria-hidden
         className="absolute left-[13px] top-6 h-3 w-3 -translate-x-1/2 rounded-full bg-primary shadow-[0_0_14px_var(--cyan)]"

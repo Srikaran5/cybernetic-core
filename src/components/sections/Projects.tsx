@@ -104,7 +104,7 @@ export function Projects() {
       />
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[0.7fr_1.9fr] lg:items-start">
-        <Reveal className="lg:sticky lg:top-28">
+        <Reveal from="up" distance={34} className="lg:sticky lg:top-28">
           <Scene3D spin={2.5} caption="Deployment core — drag to rotate">
             <ProjectServerObject />
           </Scene3D>
@@ -112,7 +112,7 @@ export function Projects() {
 
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {projects.map((p, i) => (
-            <Reveal key={p.id} delay={i * 90}>
+            <Reveal from="up" distance={34} key={p.id} delay={i * 90}>
               <ProjectCard project={p} onOpen={() => setSelected(p)} />
             </Reveal>
           ))}

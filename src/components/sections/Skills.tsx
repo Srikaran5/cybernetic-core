@@ -137,7 +137,7 @@ export function Skills() {
             })}
           </div>
 
-          <Reveal className="mt-6">
+          <Reveal from="right" className="mt-6">
             <GlassCard className="p-5 sm:p-7">
               <div className="flex items-center justify-between gap-3 border-b border-border pb-4">
                 <p className="hud-label text-primary">CLUSTER // {active.title}</p>

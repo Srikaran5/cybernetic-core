@@ -111,7 +111,7 @@ export function Contact() {
       />
 
       <div className="mt-12 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-        <Reveal>
+        <Reveal from="up" scale>
           <GlassCard className="p-6 sm:p-8">
             <form onSubmit={onSubmit} noValidate className="space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
@@ -209,13 +209,13 @@ export function Contact() {
         </Reveal>
 
         <div className="grid gap-6">
-          <Reveal delay={80}>
+          <Reveal from="up" scale delay={80}>
             <Scene3D spin={3} caption="Secure channel — drag to rotate">
               <SecureChannelObject />
             </Scene3D>
           </Reveal>
 
-          <Reveal delay={140}>
+          <Reveal from="up" scale delay={140}>
             <GlassCard tilt className="h-full p-6">
               <p className="hud-label text-primary">DIRECT CHANNELS</p>
               <ul className="mt-5 space-y-4">

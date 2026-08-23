@@ -115,7 +115,7 @@ export function Certifications() {
 
           <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {visibleCertificates.map((cert, i) => (
-              <Reveal key={cert.id} delay={i * 90}>
+              <Reveal from="left" scale key={cert.id} delay={i * 90}>
                 <GlassCard tilt className="group flex h-full flex-col p-4">
                   <button
                     onClick={() => setSelected(cert)}
