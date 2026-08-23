@@ -379,3 +379,131 @@
     cursor: default;
   }
 }
+
+/* ---------- 3D scene system ---------- */
+
+@utility preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.scene-stage {
+  perspective: 1000px;
+  perspective-origin: 50% 45%;
+}
+
+.scene-object {
+  transform-style: preserve-3d;
+  will-change: transform;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.scene-object[data-grabbing="true"] {
+  cursor: grabbing;
+}
+
+.scene-glow {
+  position: absolute;
+  inset: 8%;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in oklab, var(--cyan) 16%, transparent),
+    transparent 68%
+  );
+  filter: blur(26px);
+  opacity: 0.35;
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.scene-wrap {
+  opacity: 0.45;
+  transform: scale(0.88);
+  filter: blur(4px);
+  transition:
+    opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scene-wrap.is-active {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.scene-wrap.is-active .scene-glow {
+  opacity: 0.9;
+}
+
+@keyframes scan {
+  0%,
+  100% {
+    transform: translateY(-14px);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateY(14px);
+    opacity: 1;
+  }
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+@keyframes signal {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@utility animate-scan {
+  animation: scan 4s ease-in-out infinite;
+}
+
+@utility animate-dash {
+  animation: dash-flow 3s linear infinite;
+}
+
+@utility animate-signal {
+  animation: signal 4.2s ease-out infinite;
+}
+
+/* subtle atmospheric divider between sections */
+@utility section-seam {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 12%;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      color-mix(in oklab, var(--cyan) 35%, transparent),
+      transparent
+    );
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-wrap {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .scene-object {
+    transform: none !important;
+  }
+}
