@@ -27,8 +27,8 @@ export function Specializations() {
       />
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[0.7fr_1.9fr] lg:items-start">
-        <Reveal dir="left" className="lg:sticky lg:top-28">
-          <Scene3D spin={2} caption="Domain sphere — drag to rotate">
+        <Reveal from="left" className="lg:sticky lg:top-28">
+          <Scene3D className="max-w-sm" spin={2} caption="Domain sphere — drag to rotate">
             <DomainSphereObject />
           </Scene3D>
         </Reveal>
@@ -37,7 +37,7 @@ export function Specializations() {
           {specializations.map((s, i) => {
             const Icon = icons[s.icon];
             return (
-              <Reveal key={s.title} delay={i * 70}>
+              <Reveal from="up" key={s.title} delay={i * 70}>
                 <GlassCard tilt className="group h-full p-6">
                   <div className="flex items-center gap-3">
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-primary/40 bg-primary/10">

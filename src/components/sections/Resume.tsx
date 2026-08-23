@@ -15,7 +15,7 @@ export function Resume() {
         description="Explore my career journey, technical expertise, and key accomplishments through my professional resume."
       />
 
-      <Reveal className="mt-12">
+      <Reveal from="up" scale className="mt-12">
         <GlassCard className="grid gap-8 p-6 lg:grid-cols-[1.1fr_0.9fr] lg:p-8">
           <div className="overflow-hidden rounded-lg border border-border bg-surface-2/50">
             <div className="flex items-center gap-2 border-b border-border bg-surface/70 px-3 py-2">

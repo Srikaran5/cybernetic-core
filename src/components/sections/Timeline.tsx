@@ -7,7 +7,7 @@ import { education, journey, type TimelineEntry } from "@/data/portfolio";
 
 function TimelineItem({ entry, index }: { entry: TimelineEntry; index: number }) {
   return (
-    <Reveal delay={index * 90} className="relative pl-10">
+    <Reveal from="right" blur delay={index * 90} className="relative pl-10">
       <span
         aria-hidden
         className="absolute left-[13px] top-6 h-3 w-3 -translate-x-1/2 rounded-full bg-primary shadow-[0_0_14px_var(--cyan)]"
@@ -59,8 +59,8 @@ export function Education() {
   return (
     <section id="education" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
       <div className="grid gap-12 lg:grid-cols-[0.55fr_1fr_1fr] lg:items-start">
-        <Reveal dir="right" className="lg:sticky lg:top-28">
-          <Scene3D spin={3} caption="Knowledge network — drag to rotate">
+        <Reveal from="right" className="lg:sticky lg:top-28">
+          <Scene3D className="max-w-sm" spin={3} caption="Knowledge network — drag to rotate">
             <KnowledgeObject />
           </Scene3D>
         </Reveal>

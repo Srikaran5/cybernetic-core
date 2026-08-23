@@ -137,7 +137,7 @@ export function Skills() {
             })}
           </div>
 
-          <Reveal className="mt-6">
+          <Reveal from="right" className="mt-6">
             <GlassCard className="p-5 sm:p-7">
               <div className="flex items-center justify-between gap-3 border-b border-border pb-4">
                 <p className="hud-label text-primary">CLUSTER // {active.title}</p>
@@ -158,8 +158,8 @@ export function Skills() {
           </Reveal>
         </div>
 
-        <Reveal dir="right" className="lg:sticky lg:top-28">
-          <Scene3D spin={3} caption="Skill network — drag to rotate">
+        <Reveal from="right" className="lg:sticky lg:top-28">
+          <Scene3D className="max-w-sm" spin={3} caption="Skill network — drag to rotate">
             <SkillNetworkObject />
           </Scene3D>
         </Reveal>

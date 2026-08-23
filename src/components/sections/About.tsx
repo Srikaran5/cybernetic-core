@@ -24,14 +24,14 @@ export function About() {
       />
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[0.85fr_1.9fr] lg:items-start">
-        <Reveal dir="left" className="lg:sticky lg:top-28">
-          <Scene3D spin={3} caption="Digital identity — drag to rotate">
+        <Reveal from="left" className="lg:sticky lg:top-28">
+          <Scene3D className="max-w-sm" spin={3} caption="Digital identity — drag to rotate">
             <IdentityOrbObject />
           </Scene3D>
         </Reveal>
 
         <div className="grid gap-6 lg:grid-cols-[1fr_1.3fr]">
-          <Reveal>
+          <Reveal from="left">
             <GlassCard tilt className="h-full p-6">
               <div className="flex items-center gap-4">
                 <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl border border-primary/40 bg-primary/10 font-mono text-lg text-primary">
@@ -73,7 +73,7 @@ export function About() {
           </Reveal>
 
           <div className="grid gap-6">
-            <Reveal delay={80}>
+            <Reveal from="left" delay={80}>
               <GlassCard className="p-6">
                 <p className="hud-label text-primary">BIO</p>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{profile.bio}</p>
@@ -93,7 +93,7 @@ export function About() {
                   items: [profile.focus, "Production quality", "Clear communication"],
                 },
               ].map(({ icon: Icon, title, items }, i) => (
-                <Reveal key={title} delay={140 + i * 70}>
+                <Reveal from="left" key={title} delay={140 + i * 70}>
                   <GlassCard tilt className="h-full p-5">
                     <Icon className="h-4 w-4 text-primary" aria-hidden />
                     <p className="mt-3 font-mono text-[11px] tracking-[0.18em] text-foreground uppercase">
