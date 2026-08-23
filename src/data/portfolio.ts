@@ -145,8 +145,8 @@ export const projects: Project[] = [
     features: ["Responsive portfolio layout", "Project and certificate sections", "Accessible navigation", "Contact and social links"],
     tech: ["React", "TypeScript", "Tailwind CSS", "Vite"],
     image: "/images/portfolio.png",
-    liveUrl: "#placeholder-live-url",
-    githubUrl: "#placeholder-github-url",
+    liveUrl: "https://srikaran-portfolio-techenthusiest.netlify.app",
+    githubUrl: "#",
     metrics: [
       { label: "TYPE", value: "PORTFOLIO" },
       { label: "SCOPE", value: "PERSONAL" },
@@ -164,8 +164,8 @@ export const projects: Project[] = [
     features: ["Input preprocessing", "Emotion classification", "Prediction result view", "Model evaluation workflow"],
     tech: ["Python", "Machine Learning", "OpenCV", "Pandas"],
     image: "/images/emotion-detection.avif",
-    liveUrl: "#placeholder-live-url",
-    githubUrl: "#placeholder-github-url",
+    liveUrl: "#",
+    githubUrl: "https://github.com/DEMONALIZER/Emotion_detection_project",
     metrics: [
       { label: "DOMAIN", value: "AI" },
       { label: "TASK", value: "CLASSIFY" },
@@ -184,7 +184,7 @@ export const projects: Project[] = [
     tech: ["Python", "Networking", "Automation", "Linux"],
     image: "/images/website_bloker.jpg",
     liveUrl: "#placeholder-live-url",
-    githubUrl: "#placeholder-github-url",
+    githubUrl: "https://github.com/DEMONALIZER/termux_styler",
     metrics: [
       { label: "MODE", value: "LOCAL" },
       { label: "USE", value: "FOCUS" },
@@ -202,8 +202,8 @@ export const projects: Project[] = [
     features: ["Refined visual system", "Interactive project showcase", "Improved responsive layout", "Performance-focused assets"],
     tech: ["React", "TypeScript", "Tailwind CSS", "Vite"],
     image: "/images/portfolio_2.png",
-    liveUrl: "#placeholder-live-url",
-    githubUrl: "#placeholder-github-url",
+    liveUrl: "https://professional-sk-website.netlify.app",
+    githubUrl: "#",
     metrics: [
       { label: "VERSION", value: "2.0" },
       { label: "SCOPE", value: "PERSONAL" },
@@ -221,8 +221,8 @@ export const projects: Project[] = [
     features: ["Image preprocessing", "Classification pipeline", "Prediction confidence", "Evaluation metrics"],
     tech: ["Python", "OpenCV", "Deep Learning", "NumPy"],
     image: "/images/eye_disease_detection_system.jpg",
-    liveUrl: "#placeholder-live-url",
-    githubUrl: "#placeholder-github-url",
+    liveUrl: "#",
+    githubUrl: "https://github.com/DEMONALIZER/eye_disease_detect_ml",
     metrics: [
       { label: "DOMAIN", value: "VISION" },
       { label: "TASK", value: "SCREEN" },
@@ -239,9 +239,9 @@ export const projects: Project[] = [
     solution: "A feature-based detection workflow that evaluates URL and content signals and returns a risk-oriented classification.",
     features: ["URL feature extraction", "Suspicious pattern detection", "Risk classification", "Defensive analysis report"],
     tech: ["Python", "Machine Learning", "Cybersecurity", "FastAPI"],
-    image: "/images/project-security.jpg",
-    liveUrl: "#placeholder-live-url",
-    githubUrl: "#placeholder-github-url",
+    image: "/images/anti_phishing_engine.jpg",
+    liveUrl: "#",
+    githubUrl: "https://github.com/DEMONALIZER/gen-ai-phishing-engine",
     metrics: [
       { label: "FOCUS", value: "PHISHING" },
       { label: "MODE", value: "DEFENSIVE" },
@@ -254,23 +254,19 @@ export const projects: Project[] = [
     category: "Web Development",
     short: "A platform designed to help identify abandoned seniors and connect them with suitable care homes and support services.",
     description: "A social-impact platform that helps users report abandoned or vulnerable seniors and connect them with nearby elderly care homes for safe accommodation and support.",
-
-  problem: "Abandoned and vulnerable seniors may struggle to access safe shelter and proper care, while people who want to help often lack reliable information about available support services.",
-
-  solution: "A centralized platform where users can report vulnerable seniors and explore verified elderly care homes, making it easier to connect people in need with appropriate care and support.",
-
-  features: [
-    "Report vulnerable seniors",
-    "Elderly care home directory",
-    "Location-based assistance",
-    "Care home contact details",
-    "Simple user-friendly workflow"
-  ],
-
-  tech: ["React", "JavaScript", "Node.js", "APIs"],
-    image: "/images/project-ml.jpg",
-    liveUrl: "#placeholder-live-url",
-    githubUrl: "#placeholder-github-url",
+    problem: "Abandoned and vulnerable seniors may struggle to access safe shelter and proper care, while people who want to help often lack reliable information about available support services.",
+    solution: "A centralized platform where users can report vulnerable seniors and explore verified elderly care homes, making it easier to connect people in need with appropriate care and support.",
+    features: [
+      "Report vulnerable seniors",
+      "Elderly care home directory",
+      "Location-based assistance",
+      "Care home contact details",
+      "Simple user-friendly workflow"
+    ],
+    tech: ["React", "TypeScript", "Tailwind CSS", "Vite", "Node.js", "APIs"],
+    image: "/images/youaid.jpg",
+    liveUrl: "#",
+    githubUrl: "https://github.com/Srikaran5/You_Aid",
     metrics: [
       { label: "TYPE", value: "ASSISTANT" },
       { label: "FOCUS", value: "AI" },
