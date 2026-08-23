@@ -15,6 +15,10 @@ function isPdf(url: string) {
   return url.split("?")[0]?.toLowerCase().endsWith(".pdf") ?? false;
 }
 
+function assetUrl(path: string) {
+  return encodeURI(`${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`);
+}
+
 function CertificatePreview({
   certificate,
   large = false,
@@ -31,7 +35,7 @@ function CertificatePreview({
     return (
       <div className={frameClass}>
         <iframe
-          src={`${certificate.previewUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
+          src={`${assetUrl(certificate.previewUrl)}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
           title={`${certificate.title} certificate preview`}
           className={cn(
             "pointer-events-none w-full border-0",
@@ -52,7 +56,7 @@ function CertificatePreview({
   return (
     <div className={frameClass}>
       <img
-        src={certificate.previewUrl}
+        src={assetUrl(certificate.previewUrl)}
         alt={`${certificate.title} certificate preview`}
         loading={large ? undefined : "lazy"}
         decoding="async"
