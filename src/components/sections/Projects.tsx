@@ -99,8 +99,8 @@ export function Projects() {
       <SectionHeading
         index="03"
         label="MISSION ARCHIVE"
-        title="Selected projects"
-        description="Placeholder missions with a clean data structure — swap them for your real work in src/data/portfolio.ts."
+        title="Featured Projects"
+        description="A showcase of technical projects, real-world solutions, and innovative applications built across development, data science, and cybersecurity."
       />
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[0.7fr_1.9fr] lg:items-start">

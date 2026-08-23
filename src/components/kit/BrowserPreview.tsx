@@ -13,7 +13,9 @@ type Props = {
 /** Glass browser chrome wrapping a site screenshot. */
 export function BrowserPreview({ url, image, alt, children, className, imageClassName }: Props) {
   return (
-    <div className={cn("overflow-hidden rounded-lg border border-border bg-surface-2/60", className)}>
+    <div
+      className={cn("overflow-hidden rounded-lg border border-border bg-surface-2/60", className)}
+    >
       <div className="flex items-center gap-2 border-b border-border bg-surface/70 px-3 py-2">
         <span className="flex gap-1.5" aria-hidden>
           <span className="h-2 w-2 rounded-full bg-destructive/70" />
@@ -24,7 +26,7 @@ export function BrowserPreview({ url, image, alt, children, className, imageClas
           {url}
         </span>
       </div>
-      <div className="relative aspect-16/10 overflow-hidden">
+      <div className="relative aspect-[16/10] overflow-hidden bg-surface">
         {image ? (
           <img
             src={image}
@@ -32,7 +34,7 @@ export function BrowserPreview({ url, image, alt, children, className, imageClas
             loading="lazy"
             decoding="async"
             className={cn(
-              "h-full w-full object-cover transition-transform duration-700 group-hover:scale-105",
+              "h-full w-full object-contain transition-transform duration-700 group-hover:scale-105",
               imageClassName,
             )}
           />
