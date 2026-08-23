@@ -271,8 +271,8 @@ export function SkillNetworkObject() {
               key={i}
               x1="100"
               y1="100"
-              x2={100 + 80 * Math.cos(a)}
-              y2={100 + 80 * Math.sin(a)}
+              x2={(100 + 80 * Math.cos(a)).toFixed(2)}
+              y2={(100 + 80 * Math.sin(a)).toFixed(2)}
               stroke="var(--cyan)"
               strokeWidth="0.6"
               strokeDasharray="3 5"
