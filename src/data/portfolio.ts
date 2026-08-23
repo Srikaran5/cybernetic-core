@@ -310,7 +310,7 @@ export const certificates: Certificate[] = [
     issuer: "Naan Mudhalvan",
     date: "2023",
     description: "Demonstrates practical AI fluency through the effective use of ChatGPT for productivity and problem solving.",
-    previewUrl: "/certificates/datascience-ai/Certificate_1437964_228_px5n8.pdf",
+    previewUrl: "/certificates/datascience-ai/Certificate_1437964_228_px5n8.png",
     driveUrl: "https://drive.google.com/file/d/16GcVAl4JDdAda9LMXZKYH8WUFvG5VoNy/view?usp=drive_link",
   },
   {
@@ -320,7 +320,7 @@ export const certificates: Certificate[] = [
     issuer: "Naan Mudhalvan",
     date: "2023",
     description: "Builds foundational AI fluency through an overview of artificial intelligence concepts, applications, and capabilities.",
-    previewUrl: "/certificates/datascience-ai/Certificate_1437964_229_vm409.pdf",
+    previewUrl: "/certificates/datascience-ai/Certificate_1437964_229_vm409.png",
     driveUrl: "https://drive.google.com/file/d/16HV6D7CmCM8uT5hbyncwLX66-gpLs7xU/view?usp=drive_link",
   },
   {
@@ -330,7 +330,7 @@ export const certificates: Certificate[] = [
     issuer: "Naan Mudhalvan",
     date: "2023",
     description: "Demonstrates familiarity with AI-powered tools and their application in digital design and creative workflows.",
-    previewUrl: "/certificates/datascience-ai/Certificate_1437964_230_jh3d0.pdf",
+    previewUrl: "/certificates/datascience-ai/Certificate_1437964_230_jh3d0.png",
     driveUrl: "https://drive.google.com/file/d/16KDKFd7EFyMj3OykQyCAlGhR_RWstHRt/view?usp=drive_link",
   },
   {
@@ -340,7 +340,7 @@ export const certificates: Certificate[] = [
     issuer: "Naan Mudhalvan",
     date: "2023",
     description: "Demonstrates practical application of AI capabilities across Microsoft Word, Excel, and PowerPoint workflows.",
-    previewUrl: "/certificates/datascience-ai/Certificate_1437964_231_w548t.pdf",
+    previewUrl: "/certificates/datascience-ai/Certificate_1437964_231_w548t.png",
     driveUrl: "https://drive.google.com/file/d/16RRD2pi44SOxqEppJh9v5FgdYZ8u7z5-/view?usp=drive_link",
   },
   {
@@ -350,7 +350,7 @@ export const certificates: Certificate[] = [
     issuer: "Naan Mudhalvan",
     date: "2023",
     description: "Highlights the application of AI tools toward socially beneficial use cases and technology-driven impact.",
-    previewUrl: "/certificates/datascience-ai/Certificate_1437964_233_pq4q3.pdf",
+    previewUrl: "/certificates/datascience-ai/Certificate_1437964_233_pq4q3.png",
     driveUrl: "https://drive.google.com/file/d/16YcSL67U3HzkUq7INoPbDEGG81xBx9iC/view?usp=drive_link",
   },
   {
@@ -450,7 +450,7 @@ export const certificates: Certificate[] = [
     issuer: "Phoenix Softech",
     date: "2025",
     description: "Recognizes an internship opportunity providing professional exposure to data science and practical industry experience.",
-    previewUrl: "/certificates/datascience-ai/Phoenix Softech_GU_POPE_cse_SRIKARAN.pdf",
+    previewUrl: "/certificates/datascience-ai/Phoenix Softech_GU_POPE_cse_SRIKARAN.png",
     driveUrl: "https://drive.google.com/file/d/1MB_lQKKCDeM5qoKrboo6VvzpHdl-0WvY/view?usp=drive_link",
   },
   {
@@ -510,7 +510,7 @@ export const certificates: Certificate[] = [
     issuer: "Simplilearn",
     date: "2025",
     description: "Recognizes successful completion of a data analytics project involving practical analytical problem solving.",
-    previewUrl: "/certificates/datascience-ai/Simplilearn Certificate (2).pdf",
+    previewUrl: "/certificates/datascience-ai/Simplilearn Certificate (2).png",
     driveUrl: "https://drive.google.com/file/d/14kqGp0Rrpd1zlp8IrSvkU3U6UzF_UTUP/view?usp=drive_link",
   },
   {
@@ -520,7 +520,7 @@ export const certificates: Certificate[] = [
     issuer: "Simplilearn",
     date: "2025",
     description: "Introduces core data analytics concepts and foundational approaches to working with and interpreting data.",
-    previewUrl: "/certificates/datascience-ai/Simplilearn Certificate.pdf",
+    previewUrl: "/certificates/datascience-ai/Simplilearn Certificate.png",
     driveUrl: "https://drive.google.com/file/d/14kERJ0CnWogjswXIoqU820Y-zOCdlfUd/view?usp=drive_link",
   },
   {
@@ -540,7 +540,7 @@ export const certificates: Certificate[] = [
     issuer: "Novitech",
     date: "2025",
     description: "Demonstrates foundational knowledge of artificial intelligence concepts, applications, and practical use cases.",
-    previewUrl: "/certificates/datascience-ai/SRI KARAN K.pdf",
+    previewUrl: "/certificates/datascience-ai/SRI KARAN K.png",
     driveUrl: "https://drive.google.com/file/d/15P3GNdMd-GjwE0LUbGNrB5e-9idt8mgI/view?usp=drive_link",
   },
   {
@@ -550,7 +550,7 @@ export const certificates: Certificate[] = [
     issuer: "TechnoHacks",
     date: "2026",
     description: "Recognizes an internship opportunity focused on gaining practical exposure to machine learning and industry workflows.",
-    previewUrl: "/certificates/datascience-ai/Srikaran k - Machine Learning.pdf",
+    previewUrl: "/certificates/datascience-ai/Srikaran k - Machine Learning.png",
     driveUrl: "https://drive.google.com/file/d/1c38yMT4y84Lrlt5RSM8PqUPWffm4rWCs/view?usp=drive_link",
   },
   {
@@ -590,7 +590,7 @@ export const certificates: Certificate[] = [
     issuer: "Cappriciosec University",
     date: "2025",
     description: "Demonstrates foundational knowledge of API penetration testing and security assessment practices.",
-    previewUrl: "/certificates/cybersecurity/API-Pentesting-Bugbounty-101-Certificate.pdf",
+    previewUrl: "/certificates/cybersecurity/API-Pentesting-Bugbounty-101-Certificate.png",
     driveUrl: "https://drive.google.com/file/d/1kzuA9gM3bZic8_g9p9SBzGCrukuM3zG-/view?usp=drive_link",
   },
   {
@@ -600,7 +600,7 @@ export const certificates: Certificate[] = [
     issuer: "Cappriciosec University",
     date: "2025",
     description: "Demonstrates foundational knowledge of cybersecurity principles and ethical hacking practices.",
-    previewUrl: "/certificates/cybersecurity/ceh-Certificate.pdf",
+    previewUrl: "/certificates/cybersecurity/ceh-Certificate.png",
     driveUrl: "https://drive.google.com/file/d/1-ksxhESQ9XKvkJ4UP-J3ZXXClB7IdJoE/view?usp=drive_link",
   },
   {
@@ -610,7 +610,7 @@ export const certificates: Certificate[] = [
     issuer: "Ajak cyberacademy",
     date: "2025",
     description: "Demonstrates practical familiarity with Kali Linux and its role in cybersecurity and security testing workflows.",
-    previewUrl: "/certificates/cybersecurity/Certificate_for_Sri_karan_K.pdf",
+    previewUrl: "/certificates/cybersecurity/Certificate_for_Sri_karan_K.png",
     driveUrl: "https://drive.google.com/file/d/14rM9jqwkpURkcyszc2_ZF_kBqlmncKaz/view?usp=drive_link",
   },
   {
@@ -620,7 +620,7 @@ export const certificates: Certificate[] = [
     issuer: "Ajak cyberacademy",
     date: "2025",
     description: "Demonstrates practical familiarity with Burp Suite for web application security testing and analysis.",
-    previewUrl: "/certificates/cybersecurity/Certificate_Sri_karan_K.pdf",
+    previewUrl: "/certificates/cybersecurity/Certificate_Sri_karan_K.png",
     driveUrl: "https://drive.google.com/file/d/1RgbFzp3KNiHIIWMejY7Dz3xk7nOWz3tN/view?usp=drive_link",
   },
   {
@@ -630,7 +630,7 @@ export const certificates: Certificate[] = [
     issuer: "Cappriciosec University",
     date: "2025",
     description: "Recognizes participation in a cybersecurity-focused learning session covering career and industry perspectives.",
-    previewUrl: "/certificates/cybersecurity/Cybersecurity-Career-Webinar-101-Certificate.pdf",
+    previewUrl: "/certificates/cybersecurity/Cybersecurity-Career-Webinar-101-Certificate.png",
     driveUrl: "https://drive.google.com/file/d/1Y5VAjjzdKKMtyhbxKwoJnbg72QqDQFZ_/view?usp=drive_link",
   },
   {
@@ -640,7 +640,7 @@ export const certificates: Certificate[] = [
     issuer: "Cappriciosec University",
     date: "2025",
     description: "Demonstrates foundational exposure to Linux environments and web application security testing concepts.",
-    previewUrl: "/certificates/cybersecurity/linuxweb-Certificate.pdf",
+    previewUrl: "/certificates/cybersecurity/linuxweb-Certificate.png",
     driveUrl: "https://drive.google.com/file/d/1ZLFT1ghipdIYo4aKUAS9ax6ZmLDxXu68/view?usp=drive_link",
   },
   {
@@ -650,7 +650,7 @@ export const certificates: Certificate[] = [
     issuer: "Naan Mudhalvan",
     date: "2025",
     description: "Demonstrates foundational knowledge of cybersecurity principles, practices, and security awareness.",
-    previewUrl: "/certificates/cybersecurity/NM_Certificate_Cyber_Security.pdf",
+    previewUrl: "/certificates/cybersecurity/NM_Certificate_Cyber_Security.png",
     driveUrl: "https://drive.google.com/file/d/1s9hCxoV0s7radPWeQJfj6RflD7oLi2v-/view?usp=drive_link",
   },
   {
@@ -660,7 +660,7 @@ export const certificates: Certificate[] = [
     issuer: "Cappriciosec University",
     date: "2025",
     description: "Demonstrates foundational awareness of social engineering concepts and ethical hacking practices.",
-    previewUrl: "/certificates/cybersecurity/Social-Engineering-Ethical-Hacking-101-Certificate.pdf",
+    previewUrl: "/certificates/cybersecurity/Social-Engineering-Ethical-Hacking-101-Certificate.png",
     driveUrl: "https://drive.google.com/file/d/1sna4e0oTjQ-igmt9nxEJe35AnfcPksjR/view?usp=drive_link",
   },
   {
@@ -760,7 +760,7 @@ export const certificates: Certificate[] = [
     issuer: "Naan Mudhalvan",
     date: "2025",
     description: "Recognizes hands-on learning through project-based experience and practical problem-solving activities.",
-    previewUrl: "/certificates/development/NM_Certificate (2).pdf",
+    previewUrl: "/certificates/development/NM_Certificate (2).png",
     driveUrl: "https://drive.google.com/file/d/1sBuRaRL4kUmSnMuuodxIWg3Ljk7RGFlA/view?usp=drive_link",
   },
   {
@@ -770,7 +770,7 @@ export const certificates: Certificate[] = [
     issuer: "Naan Mudhalvan",
     date: "2025",
     description: "Demonstrates practical understanding of ChatGPT capabilities and its use for productivity and problem solving.",
-    previewUrl: "/certificates/development/NM_Certificate(1).pdf",
+    previewUrl: "/certificates/development/NM_Certificate(1).png",
     driveUrl: "https://drive.google.com/file/d/1sAI1m6HCVyQWdjSfptX5ZfMHh7xrv49o/view?usp=drive_link",
   },
   {
@@ -790,7 +790,7 @@ export const certificates: Certificate[] = [
     issuer: "Technohacks",
     date: "2026",
     description: "Recognizes an internship opportunity focused on gaining practical exposure to software testing and quality assurance.",
-    previewUrl: "/certificates/development/Srikaran k - Software Testing.pdf",
+    previewUrl: "/certificates/development/Srikaran k - Software Testing.png",
     driveUrl: "https://drive.google.com/file/d/1ToSABjMkCEZA98tZZYoCPPCFvCFc0e70/view?usp=drive_link",
   },
   {
@@ -800,7 +800,7 @@ export const certificates: Certificate[] = [
     issuer: "Novitech",
     date: "2025",
     description: "Demonstrates foundational knowledge of UI/UX principles focused on creating usable and user-centered digital experiences.",
-    previewUrl: "/certificates/development/SRIKARAN K.pdf",
+    previewUrl: "/certificates/development/SRIKARAN K.png",
     driveUrl: "https://drive.google.com/file/d/1sbGAdYHGI1qgLS-YNrc0o7KQzx0llA2m/view?usp=drive_link",
   },
   {
