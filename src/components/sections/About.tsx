@@ -25,7 +25,7 @@ export function About() {
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[0.85fr_1.9fr] lg:items-start">
         <Reveal from="left" className="lg:sticky lg:top-28">
-          <Scene3D spin={3} caption="Digital identity — drag to rotate">
+          <Scene3D className="max-w-sm" spin={3} caption="Digital identity — drag to rotate">
             <IdentityOrbObject />
           </Scene3D>
         </Reveal>

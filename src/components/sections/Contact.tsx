@@ -210,7 +210,7 @@ export function Contact() {
 
         <div className="grid gap-6">
           <Reveal from="up" scale delay={80}>
-            <Scene3D spin={3} caption="Secure channel — drag to rotate">
+            <Scene3D className="max-w-sm" spin={3} caption="Secure channel — drag to rotate">
               <SecureChannelObject />
             </Scene3D>
           </Reveal>

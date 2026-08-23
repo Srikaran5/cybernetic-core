@@ -166,7 +166,7 @@ export function Certifications() {
         </div>
 
         <Reveal from="left" className="lg:sticky lg:top-28">
-          <Scene3D spin={2.5} caption="Certificate vault — drag to rotate">
+          <Scene3D className="max-w-sm" spin={2.5} caption="Certificate vault — drag to rotate">
             <CertVaultObject />
           </Scene3D>
         </Reveal>

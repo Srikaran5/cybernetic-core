@@ -60,7 +60,7 @@ export function Education() {
     <section id="education" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:py-28">
       <div className="grid gap-12 lg:grid-cols-[0.55fr_1fr_1fr] lg:items-start">
         <Reveal from="right" className="lg:sticky lg:top-28">
-          <Scene3D spin={3} caption="Knowledge network — drag to rotate">
+          <Scene3D className="max-w-sm" spin={3} caption="Knowledge network — drag to rotate">
             <KnowledgeObject />
           </Scene3D>
         </Reveal>

@@ -55,7 +55,7 @@ export function Achievements() {
         </div>
 
         <Reveal from="up" distance={34} className="lg:sticky lg:top-28">
-          <Scene3D spin={2.5} caption="Achievement core — drag to rotate">
+          <Scene3D className="max-w-sm" spin={2.5} caption="Achievement core — drag to rotate">
             <AchievementObject />
           </Scene3D>
         </Reveal>
