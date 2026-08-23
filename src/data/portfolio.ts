@@ -183,7 +183,7 @@ export const projects: Project[] = [
     features: ["Custom blocklist", "Enable and disable controls", "Scheduled focus sessions", "Local configuration"],
     tech: ["Python", "Networking", "Automation", "Linux"],
     image: "/images/website_bloker.jpg",
-    liveUrl: "#placeholder-live-url",
+    liveUrl: "#",
     githubUrl: "https://github.com/DEMONALIZER/termux_styler",
     metrics: [
       { label: "MODE", value: "LOCAL" },
