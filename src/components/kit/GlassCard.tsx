@@ -20,7 +20,7 @@ export function GlassCard({
   const ref = useRef<HTMLDivElement>(null);
   const raf = useRef<number | null>(null);
 
-  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const apply = (clientX: number, clientY: number, touch: boolean) => {
     const el = ref.current;
     if (!el) return;
     if (raf.current) cancelAnimationFrame(raf.current);
@@ -45,19 +45,24 @@ export function GlassCard({
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (window.matchMedia("(hover: none)").matches) return;
-    const rect = el.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    el.style.setProperty("--mx", `${(((e.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`);
-    el.style.setProperty("--my", `${(((e.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`);
-    if (!tilt) return;
-    // deliberately shallow rotations — depth without distortion
-    el.style.transform = `perspective(1000px) rotateX(${(-py * 3).toFixed(2)}deg) rotateY(${(px * 3).toFixed(2)}deg) translateZ(0)`;
+    apply(e.clientX, e.clientY, false);
+  };
+
+  const handlePointer = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    ref.current?.setPointerCapture?.(e.pointerId);
+    apply(e.clientX, e.clientY, true);
+    el_showSheen(ref.current);
   };
 
   const handleLeave = () => {
     const el = ref.current;
-    if (el) el.style.transform = "";
+    if (raf.current) cancelAnimationFrame(raf.current);
+    if (el) {
+      el.style.transform = "";
+      el.style.removeProperty("--sheen");
+    }
   };
 
   return (
@@ -65,6 +70,10 @@ export function GlassCard({
       ref={ref}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
+      onPointerDown={handlePointer}
+      onPointerMove={handlePointer}
+      onPointerUp={handleLeave}
+      onPointerCancel={handleLeave}
       className={cn(
         "glass-depth relative min-w-0 touch-pan-y overflow-hidden rounded-xl",
         strong ? "glass-strong" : "glass",
