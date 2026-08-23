@@ -158,7 +158,7 @@ export function Skills() {
           </Reveal>
         </div>
 
-        <Reveal dir="right" className="lg:sticky lg:top-28">
+        <Reveal from="right" className="lg:sticky lg:top-28">
           <Scene3D spin={3} caption="Skill network — drag to rotate">
             <SkillNetworkObject />
           </Scene3D>

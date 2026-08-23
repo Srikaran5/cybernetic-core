@@ -27,7 +27,7 @@ export function Specializations() {
       />
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[0.7fr_1.9fr] lg:items-start">
-        <Reveal dir="left" className="lg:sticky lg:top-28">
+        <Reveal from="left" className="lg:sticky lg:top-28">
           <Scene3D spin={2} caption="Domain sphere — drag to rotate">
             <DomainSphereObject />
           </Scene3D>
