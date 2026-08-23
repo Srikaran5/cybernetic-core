@@ -670,7 +670,7 @@ export const certificates: Certificate[] = [
     issuer: "Cappriciosec University",
     date: "2025",
     description: "Demonstrates foundational exposure to wireless security concepts and ethical security testing practices.",
-    previewUrl: "/certificates/cybersecurity/Wifi-Hacker-course-Certificate.pdf",
+    previewUrl: "/certificates/cybersecurity/Wifi-Hacker-course-Certificate.jpeg",
     driveUrl: "https://drive.google.com/file/d/1awfnCQMPb9T2_-g3psxaiBL1I2B7MEz2/view?usp=drive_link",
   },
   {

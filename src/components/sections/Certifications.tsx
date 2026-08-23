@@ -15,10 +15,6 @@ function isPdf(url: string) {
   return url.split("?")[0]?.toLowerCase().endsWith(".pdf") ?? false;
 }
 
-function assetUrl(path: string) {
-  return encodeURI(`${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`);
-}
-
 function CertificatePreview({
   certificate,
   large = false,
@@ -34,23 +30,14 @@ function CertificatePreview({
   if (isPdf(certificate.previewUrl)) {
     return (
       <div className={frameClass}>
-        <object
-          data={`${assetUrl(certificate.previewUrl)}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
-          type="application/pdf"
-          aria-label={`${certificate.title} certificate preview`}
-          className={cn("w-full", large ? "min-h-[70vh]" : "aspect-4/3")}
-        >
-          <div className="grid h-full min-h-32 place-items-center p-4 text-center">
-            <a
-              href={assetUrl(certificate.previewUrl)}
-              target="_blank"
-              rel="noreferrer"
-              className="font-mono text-[10px] tracking-[0.16em] text-primary underline underline-offset-4"
-            >
-              OPEN PDF
-            </a>
-          </div>
-        </object>
+        <iframe
+          src={`${certificate.previewUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
+          title={`${certificate.title} certificate preview`}
+          className={cn(
+            "pointer-events-none w-full border-0",
+            large ? "min-h-[70vh]" : "aspect-4/3",
+          )}
+        />
         {!large ? (
           <span className="absolute inset-0 grid place-items-center bg-background/70 opacity-0 transition-opacity duration-400 group-hover:opacity-100">
             <span className="glass inline-flex items-center gap-2 rounded px-3 py-1.5 font-mono text-[10px] tracking-[0.16em] text-primary">
@@ -65,7 +52,7 @@ function CertificatePreview({
   return (
     <div className={frameClass}>
       <img
-        src={assetUrl(certificate.previewUrl)}
+        src={certificate.previewUrl}
         alt={`${certificate.title} certificate preview`}
         loading={large ? undefined : "lazy"}
         decoding="async"
@@ -155,16 +142,6 @@ export function Certifications() {
                     >
                       VIEW CERTIFICATE
                     </button>
-                    {isPdf(cert.previewUrl) ? (
-                      <a
-                        href={assetUrl(cert.previewUrl)}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-2 rounded-md border border-border px-3 py-2 font-mono text-[10px] tracking-[0.16em] text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
-                      >
-                        <ExternalLink className="h-3 w-3" aria-hidden /> OPEN PDF
-                      </a>
-                    ) : null}
                     <a
                       href={cert.driveUrl}
                       target="_blank"
@@ -213,16 +190,6 @@ export function Certifications() {
             >
               <ExternalLink className="h-3.5 w-3.5" aria-hidden /> OPEN DRIVE
             </a>
-            {isPdf(selected.previewUrl) ? (
-              <a
-                href={assetUrl(selected.previewUrl)}
-                target="_blank"
-                rel="noreferrer"
-                className="ml-2 inline-flex items-center gap-2 rounded-md border border-border px-4 py-2 font-mono text-[11px] tracking-[0.16em] text-muted-foreground hover:border-primary/50 hover:text-primary"
-              >
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden /> OPEN PDF
-              </a>
-            ) : null}
           </div>
         ) : null}
       </Modal>

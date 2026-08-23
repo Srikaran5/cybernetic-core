@@ -48,12 +48,12 @@ export function Hero() {
                 Explore my work <ArrowRight className="h-4 w-4" aria-hidden />
               </MagneticButton>
               <MagneticButton
-                as="a"
-                variant="outline"
-                href={profile.resumeUrl}
-                target="_blank"
-                rel="noreferrer"
-                download
+              as="a"
+              variant="outline"
+              href="/Resume/resume_srikaran.pdf"
+              target="_blank"
+              rel="noreferrer"
+              download="resume_srikaran.pdf"
               >
                 <Download className="h-4 w-4" aria-hidden /> Download resume
               </MagneticButton>
