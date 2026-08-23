@@ -14,8 +14,9 @@ export const contactSchema = z.object({
 export type ContactInput = z.infer<typeof contactSchema>;
 
 const escapeHtml = (value: string) =>
-  value.replace(/[&<>"']/g, (c) =>
-    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c,
+  value.replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c,
   );
 
 /**
@@ -32,6 +33,7 @@ export const sendContactMessage = createServerFn({ method: "POST" })
     if (!gmailUser || !gmailAppPassword) {
       return {
         ok: false as const,
+        code: "EMAIL_NOT_CONFIGURED" as const,
         error:
           "Email delivery is not configured yet. Add GMAIL_USER and GMAIL_APP_PASSWORD secrets.",
       };

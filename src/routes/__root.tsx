@@ -109,6 +109,14 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <form name="contact" data-netlify="true" netlify-honeypot="company" hidden>
+          <input type="hidden" name="form-name" value="contact" />
+          <input name="name" />
+          <input name="email" />
+          <input name="subject" />
+          <textarea name="message" />
+          <input name="company" />
+        </form>
         {children}
         <Scripts />
       </body>

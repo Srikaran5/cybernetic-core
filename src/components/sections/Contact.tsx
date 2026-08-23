@@ -23,6 +23,29 @@ import { cn } from "@/lib/utils";
 
 type Errors = Partial<Record<"name" | "email" | "subject" | "message", string>>;
 
+async function submitToNetlifyForm(data: {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  company?: string | undefined;
+}) {
+  const response = await fetch("/", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      "form-name": "contact",
+      name: data.name,
+      email: data.email,
+      subject: data.subject,
+      message: data.message,
+      company: data.company ?? "",
+    }),
+  });
+
+  if (!response.ok) throw new Error("Netlify form submission failed");
+}
+
 const fields = [
   { id: "name", label: "NAME", type: "text", placeholder: "Enter Your Name", autoComplete: "name" },
   {
@@ -76,6 +99,11 @@ export function Contact() {
       if (result.ok) {
         setState("sent");
         setFeedback("Message transmitted. I'll reply to your email shortly.");
+        setValues({ name: "", email: "", subject: "", message: "", company: "" });
+      } else if (result.code === "EMAIL_NOT_CONFIGURED") {
+        await submitToNetlifyForm(parsed.data);
+        setState("sent");
+        setFeedback("Message received. I'll reply to your email shortly.");
         setValues({ name: "", email: "", subject: "", message: "", company: "" });
       } else {
         setState("error");
