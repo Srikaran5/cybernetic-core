@@ -12,7 +12,7 @@ export function Resume() {
         index="09"
         label="IDENTITY FILE"
         title="Resume"
-        description="A single configurable document link — opens in a new tab and supports direct download."
+        description="Explore my career journey, technical expertise, and key accomplishments through my professional resume."
       />
 
       <Reveal className="mt-12">
@@ -57,17 +57,21 @@ export function Resume() {
 
           <div className="flex flex-col justify-center">
             <p className="hud-label text-primary">DOCUMENT // CV</p>
-            <h3 className="mt-2 text-2xl font-semibold">Full professional summary</h3>
+            <h3 className="mt-2 text-2xl font-semibold">Professional summary</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Education, projects, technical skills and certifications in one file. Point
-              <code className="mx-1 rounded bg-muted px-1 font-mono text-[11px]">profile.resumeUrl</code>
-              at your PDF (public Drive link or a file in <code className="font-mono text-[11px]">/public</code>).
+             A comprehensive overview of my professional journey, technical expertise,
+             academic background, certifications, and key achievements.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <MagneticButton as="a" href={profile.resumeUrl} target="_blank" rel="noreferrer">
                 <ExternalLink className="h-4 w-4" aria-hidden /> View resume
               </MagneticButton>
-              <MagneticButton as="a" variant="outline" href={profile.resumeUrl} download target="_blank" rel="noreferrer">
+              <MagneticButton
+                as="a"
+                variant="outline"
+                href="/Resume/resume_srikaran.pdf"
+                download="resume_srikaran.pdf"
+              >
                 <Download className="h-4 w-4" aria-hidden /> Download resume
               </MagneticButton>
             </div>

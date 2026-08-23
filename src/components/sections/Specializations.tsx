@@ -37,7 +37,7 @@ export function Specializations() {
           {specializations.map((s, i) => {
             const Icon = icons[s.icon];
             return (
-              <Reveal key={s.title} delay={i * 70} dir={i % 2 === 0 ? "left" : "right"}>
+              <Reveal key={s.title} delay={i * 70}>
                 <GlassCard tilt className="group h-full p-6">
                   <div className="flex items-center gap-3">
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-primary/40 bg-primary/10">

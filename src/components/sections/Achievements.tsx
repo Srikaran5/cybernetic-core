@@ -23,7 +23,7 @@ export function Achievements() {
         index="07"
         label="ACHIEVEMENT MATRIX"
         title="Milestones & recognition"
-        description="Counters are placeholders — update the values as you collect the real ones."
+        description="Highlighting key accomplishments, technical milestones, recognitions, and contributions throughout my journey."
       />
 
       <div className="mt-12 grid gap-10 lg:grid-cols-[1.7fr_0.9fr] lg:items-start">
