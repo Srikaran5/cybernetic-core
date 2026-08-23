@@ -507,3 +507,27 @@
     transform: none !important;
   }
 }
+
+/* ---------- glass depth ---------- */
+
+.glass-depth {
+  box-shadow:
+    inset 0 1px 0 oklch(0.98 0.01 220 / 8%),
+    inset 0 0 24px -12px color-mix(in oklab, var(--cyan) 30%, transparent),
+    0 18px 40px -28px oklch(0 0 0 / 70%);
+  transform-style: preserve-3d;
+}
+
+.glass-sheen {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklab, var(--cyan) 12%, transparent),
+    transparent 70%
+  );
+}
+
+.glass-depth:hover .glass-sheen {
+  opacity: 1;
+}
