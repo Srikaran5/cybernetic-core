@@ -12,7 +12,6 @@ import { Specializations } from "@/components/sections/Specializations";
 import { Resume } from "@/components/sections/Resume";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
-import { CyberKeyUnlockIntro } from "@/components/kit/CyberKeyUnlockIntro";
 import { profile, footerTagline } from "@/data/portfolio";
 
 const title = `${profile.name} — Data Scientist · Python Developer · Cyber Security`;
@@ -50,7 +49,6 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
-      <CyberKeyUnlockIntro />
       <CyberBackground />
       <Nav />
       <a
