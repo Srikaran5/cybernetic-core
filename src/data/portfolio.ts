@@ -265,7 +265,7 @@ export const projects: Project[] = [
     ],
     tech: ["React", "TypeScript", "Tailwind CSS", "Vite", "Node.js", "APIs"],
     image: "/images/youaid.jpg",
-    liveUrl: "#",
+    liveUrl: "https://youaid-srikaran.netlify.app",
     githubUrl: "https://github.com/Srikaran5/You_Aid",
     metrics: [
       { label: "TYPE", value: "ASSISTANT" },
