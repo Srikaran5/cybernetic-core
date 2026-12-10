@@ -36,7 +36,7 @@ export function Nav() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-90 transition-all duration-500",
+        "fixed inset-x-0 top-0 z-[100] transition-all duration-500",
         scrolled ? "glass-strong shadow-[var(--glow-soft)]" : "bg-transparent",
       )}
     >
