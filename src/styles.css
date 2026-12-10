@@ -416,7 +416,7 @@
  * Any direct root children except the background
  * stay above the Matrix canvas.
  */
-#root > *:not(.matrix-background) {
+#root > *:not(.matrix-background):not(header) {
   position: relative;
   z-index: 10;
 }
@@ -425,7 +425,6 @@
  * Main UI containers.
  */
 main,
-header,
 nav,
 section,
 footer,
